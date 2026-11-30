@@ -8,7 +8,7 @@ export const profile = {
   phoneHref: "tel:+6287878775557",
   github: "https://github.com/Rolzzzzzz",
   githubLabel: "github.com/Rolzzzzzz",
-  cv: "/cv/Richard-Owen-Lesmana-CV-Portfolio.pdf",
+  cv: "/cv/Richard-Owen-Lesmana-CV.pdf",
   portrait: "/images/profile/portrait.jpg",
   avatar: "/images/profile/avatar.jpg",
 };

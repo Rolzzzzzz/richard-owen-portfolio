@@ -50,12 +50,13 @@ It is a full-stack Next.js app. The public site is bilingual (English / Bahasa I
 
 ```
 .
+├── cv/                      # CV sources: cv-designed.html, cv-ats.html, QR code, rendered PDFs
 ├── prisma/
 │   ├── schema.prisma        # Database models: Project, Experience, SkillGroup, Message
 │   ├── seed-data.ts         # Initial content from the CV (EN + ID)
 │   └── seed.ts              # `npm run db:seed`
 ├── public/
-│   ├── cv/                  # Downloadable CV & portfolio PDF
+│   ├── cv/                  # Downloadable CV (copy of cv/Richard-Owen-Lesmana-CV.pdf)
 │   ├── images/profile/      # Portrait (B&W) and avatar
 │   ├── images/projects/     # Screenshots: shipdeckk/, judol/, kerjain/
 │   └── favicon.svg
@@ -186,6 +187,26 @@ Personal details that rarely change (e-mail, phone, GitHub, CV file) live in `sr
 4. Deploy. The build command (`prisma generate && next build`) is already set in `package.json`.
 
 The Supabase free plan pauses a project after a period of inactivity. If the site shows a database error, open the Supabase dashboard and restore the project.
+
+---
+
+## Updating the CV
+
+The CV is written as HTML in `cv/` and printed to PDF with Chrome:
+
+- `cv/cv-designed.html` → `cv/Richard-Owen-Lesmana-CV.pdf` (designed, with portfolio QR code; the one the site offers for download)
+- `cv/cv-ats.html` → `cv/Richard-Owen-Lesmana-CV-ATS.pdf` (single column, plain text, for job portals that scan CVs)
+
+After editing, run from the project folder (PowerShell):
+
+```powershell
+$chrome = "C:\Program Files\Google\Chrome\Application\chrome.exe"
+& $chrome --headless=new --no-pdf-header-footer --allow-file-access-from-files --virtual-time-budget=15000 --print-to-pdf="$PWD\cv\Richard-Owen-Lesmana-CV.pdf" "file:///$($PWD -replace '\\','/')/cv/cv-designed.html"
+& $chrome --headless=new --no-pdf-header-footer --print-to-pdf="$PWD\cv\Richard-Owen-Lesmana-CV-ATS.pdf" "file:///$($PWD -replace '\\','/')/cv/cv-ats.html"
+Copy-Item cv\Richard-Owen-Lesmana-CV.pdf public\cv\
+```
+
+Check that each PDF is still one page, then commit and push.
 
 ---
 

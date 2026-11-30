@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Richard Owen Lesmana — CV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Hanken+Grotesk:wght@400;500;600&display=block" rel="stylesheet" />
+<style>
+  /* Same identity as the portfolio site: cool paper, bottle-green ink, deep brass. */
+  :root {
+    --paper: #f5f6f2;
+    --ink: #13201c;
+    --muted: #56635d;
+    --line: #cdd3cc;
+    --brass: #8a6b2e;
+    --night: #0f1b18;
+    --porcelain: #ece8df;
+    --brass-light: #c8a96a;
+  }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 210mm; height: 297mm; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Hanken Grotesk", system-ui, sans-serif;
+    font-size: 8.5pt;
+    line-height: 1.42;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  a { color: inherit; text-decoration: none; }
+  .page { position: relative; width: 210mm; height: 297mm; padding: 12mm 14mm 12mm; overflow: hidden; }
+
+  /* ── Masthead ── */
+  .mast { display: grid; grid-template-columns: 1fr 27mm; gap: 8mm; align-items: end; }
+  .name {
+    font-family: "Bodoni Moda", Didot, serif;
+    font-weight: 400;
+    font-size: 42pt;
+    line-height: 0.86;
+    letter-spacing: -0.035em;
+  }
+  .name span { display: block; }
+  .role { margin-top: 4mm; font-size: 10pt; color: var(--muted); }
+  .role b { color: var(--ink); font-weight: 500; }
+  .portrait {
+    width: 27mm; height: 33mm; object-fit: cover; object-position: 50% 22%;
+    border-radius: 13.5mm 13.5mm 1.5mm 1.5mm;  /* arched frame */
+    filter: grayscale(1) contrast(1.05);
+  }
+  .rule { height: 0; border-top: 0.7pt solid var(--brass); margin: 5mm 0 2.8mm; }
+  .contact { display: flex; justify-content: space-between; font-size: 8.6pt; color: var(--muted); }
+  .contact a, .contact span { white-space: nowrap; }
+  .contact b { color: var(--ink); font-weight: 500; }
+
+  /* ── Body grid ── */
+  .grid { display: grid; grid-template-columns: 57mm 1fr; gap: 9mm; margin-top: 6.5mm; }
+  h2 {
+    font-family: "Bodoni Moda", Didot, serif;
+    font-weight: 400;
+    font-size: 13.5pt;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    padding-bottom: 1.6mm;
+    border-bottom: 0.5pt solid var(--line);
+    margin-bottom: 2.4mm;
+  }
+  section + section { margin-top: 5mm; }
+  .muted { color: var(--muted); }
+
+  /* Portfolio card: the one bold element */
+  .folio {
+    background: var(--night);
+    color: var(--porcelain);
+    border-radius: 2mm;
+    padding: 4.4mm 4.6mm 4.2mm;
+  }
+  .folio .k { font-size: 7.6pt; color: var(--brass-light); letter-spacing: 0.02em; }
+  .folio .t {
+    font-family: "Bodoni Moda", serif; font-size: 14pt; line-height: 1.08; margin: 1.2mm 0 3mm;
+  }
+  .folio .row { display: flex; gap: 3.5mm; align-items: center; }
+  .folio .qr { width: 18mm; height: 18mm; padding: 1.4mm; background: var(--porcelain); border-radius: 1mm; flex: none; }
+  .folio .qr img { width: 100%; height: 100%; display: block; }
+  .folio .url { font-size: 7.8pt; line-height: 1.4; color: #b9c2bc; }
+  .folio .addr { margin-top: 2.6mm; padding-top: 2.2mm; border-top: 0.5pt solid #2c3f37; font-size: 7.6pt; letter-spacing: 0.01em; color: var(--brass-light); white-space: nowrap; }
+  .folio .url small { display: block; color: #9aa59f; font-size: 7.2pt; margin-top: 1mm; word-break: normal; }
+
+  .item + .item { margin-top: 2mm; }
+  .item h3 { font-size: 9.2pt; font-weight: 600; line-height: 1.3; }
+  .item p { color: var(--muted); }
+  .tags { color: var(--ink); }
+  .lang { display: grid; grid-template-columns: 19mm 1fr; gap: 2mm; }
+  .lang + .lang { margin-top: 1.4mm; }
+  .lang span:last-child { color: var(--muted); }
+
+  /* Main column */
+  .about { font-size: 9pt; line-height: 1.5; }
+  .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+  .job-head h3 { font-size: 10pt; font-weight: 600; }
+  .job-head .when { color: var(--muted); font-size: 8.4pt; white-space: nowrap; }
+  .org { color: var(--brass); font-weight: 500; margin-top: 0.4mm; }
+  ul.points { list-style: none; margin-top: 1.6mm; }
+  ul.points li { position: relative; padding-left: 4mm; }
+  ul.points li + li { margin-top: 0.9mm; }
+  ul.points li::before { content: ""; position: absolute; left: 0.4mm; top: 0.62em; width: 1.8mm; border-top: 0.6pt solid var(--brass); }
+
+  .proj { display: grid; grid-template-columns: 1fr; padding: 2.1mm 0; border-bottom: 0.5pt solid var(--line); }
+  .proj:first-of-type { padding-top: 0; }
+  .proj:last-child { border-bottom: 0; padding-bottom: 0; }
+  .proj-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+  .proj-head h3 { font-family: "Bodoni Moda", serif; font-weight: 500; font-size: 11.5pt; letter-spacing: -0.01em; }
+  .proj-head h3 em { font-family: "Hanken Grotesk", sans-serif; font-style: normal; font-weight: 400; font-size: 8.6pt; color: var(--muted); margin-left: 1.5mm; letter-spacing: 0; }
+  .proj-head .link { font-size: 7.9pt; color: var(--brass); white-space: nowrap; }
+  .proj .meta { font-size: 8.2pt; color: var(--brass); margin-top: 0.3mm; }
+  .proj p { margin-top: 0.9mm; }
+  .proj .stack { margin-top: 0.9mm; font-size: 8.1pt; color: var(--muted); }
+
+  .foot {
+    position: absolute; left: 14mm; right: 14mm; bottom: 8mm;
+    display: flex; justify-content: space-between; font-size: 7.4pt; color: var(--muted);
+    border-top: 0.5pt solid var(--line); padding-top: 2mm;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="mast">
+    <div>
+      <h1 class="name"><span>Richard Owen</span><span>Lesmana</span></h1>
+      <p class="role"><b>Front-end Developer &amp; Designer</b>  /  Computer Science student at BINUS University</p>
+    </div>
+    <img class="portrait" src="../public/images/profile/portrait.jpg" alt="Portrait of Richard Owen Lesmana" />
+  </header>
+
+  <div class="rule"></div>
+  <div class="contact">
+    <a href="mailto:richard.lesmana@binus.ac.id"><b>richard.lesmana@binus.ac.id</b></a>
+    <a href="tel:+6287878775557">+62 878-7877-5557</a>
+    <span>North Jakarta, Indonesia</span>
+    <a href="https://github.com/Rolzzzzzz">github.com/Rolzzzzzz</a>
+  </div>
+
+  <div class="grid">
+    <!-- ── Side column ── -->
+    <aside>
+      <a class="folio" href="https://richard-owen-portfolio.vercel.app" style="display:block">
+        <div class="k">Portfolio</div>
+        <div class="t">Case studies, screenshots and live demos</div>
+        <div class="row">
+          <div class="qr"><img src="qr-portfolio.svg" alt="QR code to the portfolio" /></div>
+          <div class="url">Scan the code or click this card to open the portfolio.</div>
+        </div>
+        <div class="addr">richard-owen-portfolio.vercel.app</div>
+      </a>
+
+      <section style="margin-top:5mm">
+        <h2>Education</h2>
+        <div class="item">
+          <h3>BINUS University</h3>
+          <p>Bachelor of Computer Science<br />2024 – present, 5th semester</p>
+        </div>
+        <div class="item">
+          <h3>Relevant coursework</h3>
+          <p>Human-Computer Interaction, Machine Learning, Computer Vision, Deep Learning, Automata &amp; Formal Languages</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Skills</h2>
+        <div class="item"><h3>Programming</h3><p class="tags">Python, C, JavaScript, TypeScript, HTML, CSS</p></div>
+        <div class="item"><h3>Frameworks &amp; tools</h3><p class="tags">React, Vite, Firebase, Streamlit, Git &amp; GitHub</p></div>
+        <div class="item"><h3>Design</h3><p class="tags">Adobe Photoshop, Illustrator, After Effects, Premiere Pro</p></div>
+        <div class="item"><h3>Working style</h3><p class="tags">Teamwork, clear communication, adaptability, time management</p></div>
+      </section>
+
+      <section>
+        <h2>Languages</h2>
+        <div class="lang"><span>Indonesian</span><span>Native</span></div>
+        <div class="lang"><span>English</span><span>Professional working, BINUS Beelingua certified</span></div>
+      </section>
+    </aside>
+
+    <!-- ── Main column ── -->
+    <main>
+      <section>
+        <h2>Profile</h2>
+        <p class="about">Fifth-semester Computer Science student who works where visual design and front-end development meet. A design internship taught me to work from a brief to a deadline; university projects taught me to ship as a team. I am looking for a role where I can keep building real products with other people.</p>
+      </section>
+
+      <section>
+        <h2>Experience</h2>
+        <div class="job-head">
+          <h3>Graphic &amp; Motion Graphic Design Intern</h3>
+          <span class="when">3-month internship</span>
+        </div>
+        <p class="org">Centric Creative, Jakarta</p>
+        <ul class="points">
+          <li>Produced static and motion graphic assets for client campaigns and social media content.</li>
+          <li>Translated client briefs into on-brand layouts, typography and short-form animation with the creative team.</li>
+          <li>Delivered to publication deadlines, refining work through team reviews and client feedback.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Selected projects</h2>
+
+        <div class="proj">
+          <div class="proj-head"><h3>ShipDecKK <em>Maritime commerce website</em></h3><a class="link" href="https://shipdeckk.netlify.app">shipdeckk.netlify.app</a></div>
+          <div class="meta">Individual project · Front-end developer &amp; designer</div>
+          <p>Mobile-first, five-page site with scroll-triggered animation, lazy-loaded imagery, a responsive menu and a subscription form with real-time validation.</p>
+          <div class="stack">HTML, CSS, JavaScript, Intersection Observer, Netlify</div>
+        </div>
+
+        <div class="proj">
+          <div class="proj-head"><h3>Judol Comment Detector <em>Machine learning web app</em></h3><a class="link" href="https://deteksi-judol-youtube-bertrand-marcel-owen.streamlit.app">Live on Streamlit</a></div>
+          <div class="meta">Group project · Front-end &amp; back-end</div>
+          <p>Separates online-gambling spam from real comments on any YouTube video, combining the model our team trained with rule-based filtering and an adjustable confidence threshold.</p>
+          <div class="stack">Python, Machine Learning, Streamlit, YouTube Data API</div>
+        </div>
+
+        <div class="proj">
+          <div class="proj-head"><h3>Kerjain <em>Deep-work task manager</em></h3><a class="link" href="https://kerjain-c2336.web.app">kerjain-c2336.web.app</a></div>
+          <div class="meta">Group project · Front-end developer</div>
+          <p>Task manager built around focus: a daily focus list, separate spaces for work, personal and ideas, and live productivity counters.</p>
+          <div class="stack">React, TypeScript, Vite, Firebase Hosting, Firestore</div>
+        </div>
+
+        <div class="proj">
+          <div class="proj-head"><h3>Personal portfolio <em>Full-stack website with CMS</em></h3><a class="link" href="https://richard-owen-portfolio.vercel.app">Live on Vercel</a></div>
+          <div class="meta">Individual project · Design &amp; development</div>
+          <p>Bilingual (English and Indonesian) portfolio with dark and light themes, scroll-driven animation, a contact form and a password-protected admin panel for editing content.</p>
+          <div class="stack">Next.js, TypeScript, Tailwind CSS, PostgreSQL (Supabase), Prisma, Vercel</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="foot">
+    <span>Richard Owen Lesmana · Curriculum Vitae 2026</span>
+    <span>Full portfolio: richard-owen-portfolio.vercel.app</span>
+  </div>
+</div>
+</body>
+</html>
