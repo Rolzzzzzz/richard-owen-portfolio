@@ -1,0 +1,43 @@
+"use client";
+
+import Image from "next/image";
+import { useLang } from "@/components/providers";
+import { FadeIn, ParallaxImage, ScrollWords } from "@/components/motion/primitives";
+import { SectionHeading } from "./section-heading";
+import { profile } from "@/lib/profile";
+
+export function About() {
+  const { t } = useLang();
+  return (
+    <section id="about" className="mx-auto max-w-[1600px] scroll-mt-24 px-5 py-24 md:px-10 md:py-32">
+      <SectionHeading>{t.about.title}</SectionHeading>
+
+      <ScrollWords text={t.about.statement} className="max-w-[26ch] font-display text-[clamp(1.9rem,4.2vw,4rem)] leading-[1.08] tracking-[-0.02em]" />
+
+      <div className="mt-20 grid gap-12 md:grid-cols-12">
+        <ParallaxImage className="aspect-square w-full max-w-[360px] md:col-span-4">
+          <Image src={profile.avatar} alt="Richard Owen Lesmana" fill sizes="360px" className="object-cover" />
+        </ParallaxImage>
+
+        <div className="md:col-span-6 md:col-start-6">
+          {t.about.body.map((p, i) => (
+            <FadeIn key={i} delay={i * 0.1}>
+              <p className="mb-6 max-w-[60ch] text-lg leading-relaxed text-muted">{p}</p>
+            </FadeIn>
+          ))}
+
+          <dl className="mt-10 divide-y divide-line border-y border-line">
+            {t.about.facts.map((f, i) => (
+              <FadeIn key={f.k} delay={0.1 + i * 0.08} y={12}>
+                <div className="grid gap-1 py-4 sm:grid-cols-[9rem_1fr]">
+                  <dt className="text-sm text-muted">{f.k}</dt>
+                  <dd>{f.v}</dd>
+                </div>
+              </FadeIn>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </section>
+  );
+}

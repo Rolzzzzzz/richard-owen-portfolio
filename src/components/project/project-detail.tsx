@@ -1,0 +1,135 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { motion } from "motion/react";
+import { useLang } from "@/components/providers";
+import { EASE, FadeIn, Magnetic, ParallaxImage, RevealLines, SplitLetters } from "@/components/motion/primitives";
+import type { ProjectView } from "@/lib/content";
+
+export function ProjectDetail({ project: p, next }: { project: ProjectView; next: ProjectView | null }) {
+  const { t } = useLang();
+  const desktop = p.gallery.filter((g) => g.kind !== "mobile");
+  const mobile = p.gallery.filter((g) => g.kind === "mobile");
+
+  return (
+    <article className="mx-auto max-w-[1600px] px-5 pt-32 md:px-10 md:pt-40">
+      <Link href="/#work" className="link-draw text-sm text-muted">
+        ← {t.work.back}
+      </Link>
+
+      <header className="mt-10 grid gap-10 md:grid-cols-12 md:items-end">
+        <div className="md:col-span-8">
+          <motion.p
+            className="mb-4 text-muted"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: EASE, delay: 0.3 }}
+          >
+            {p.category}, {p.year}
+          </motion.p>
+          <h1 className="display text-[clamp(3.4rem,10vw,10rem)]">
+            <SplitLetters text={p.title} delay={0.35} stagger={0.03} />
+          </h1>
+        </div>
+        <motion.div
+          className="md:col-span-4"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, ease: EASE, delay: 0.7 }}
+        >
+          <p className="text-sm text-muted">{p.context}</p>
+          {p.liveUrl && (
+            <Magnetic className="mt-5">
+              <a
+                href={p.liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex h-12 items-center rounded-full bg-ink px-6 text-[15px] font-medium text-bg transition-colors hover:bg-accent hover:text-accent-ink"
+              >
+                {t.work.live} ↗
+              </a>
+            </Magnetic>
+          )}
+        </motion.div>
+      </header>
+
+      <ParallaxImage className="mt-14 aspect-[16/9] w-full rounded-[18px] md:mt-20" strength={8}>
+        <Image src={p.cover} alt={`${p.title} cover`} fill priority sizes="100vw" className="object-cover object-left-top" />
+      </ParallaxImage>
+
+      <FadeIn className="mx-auto mt-20 max-w-[60ch] md:mt-28">
+        <p className="font-display text-[clamp(1.5rem,2.6vw,2.2rem)] leading-snug">{p.summary}</p>
+      </FadeIn>
+
+      <section className="mt-20 grid gap-12 border-t border-line pt-10 md:mt-28 md:grid-cols-3">
+        {[
+          { h: t.work.role, b: p.role },
+          { h: t.work.impact, b: p.impact },
+          { h: t.work.learned, b: p.learned },
+        ].map((x, i) => (
+          <FadeIn key={x.h} delay={i * 0.1}>
+            <h2 className="mb-4 text-sm text-accent">{x.h}</h2>
+            <p className="text-muted">{x.b}</p>
+          </FadeIn>
+        ))}
+      </section>
+
+      <FadeIn className="mt-16 flex flex-wrap items-center gap-3">
+        <span className="mr-2 text-sm text-muted">{t.work.stack}</span>
+        {p.stack.map((s) => (
+          <span key={s} className="rounded-full border border-line px-3 py-1 text-[13px]">
+            {s}
+          </span>
+        ))}
+      </FadeIn>
+
+      {p.gallery.length > 0 && (
+        <section className="mt-28 md:mt-40">
+          <RevealLines>
+            <h2 className="display mb-14 text-[clamp(2.6rem,6vw,5.5rem)]">{t.work.gallery}</h2>
+          </RevealLines>
+
+          <div className="space-y-20 md:space-y-28">
+            {desktop.map((g, i) => (
+              <figure key={g.src + i} className={i % 2 ? "md:ml-[16%]" : "md:mr-[16%]"}>
+                <ParallaxImage className="aspect-[16/10] w-full rounded-[14px] border border-line" strength={6}>
+                  <Image src={g.src} alt={g.caption || p.title} fill sizes="(min-width: 768px) 84vw, 100vw" className="object-cover object-top" />
+                </ParallaxImage>
+                {g.caption && <figcaption className="mt-4 max-w-[60ch] text-sm text-muted">{g.caption}</figcaption>}
+              </figure>
+            ))}
+          </div>
+
+          {mobile.length > 0 && (
+            <div className="mt-24 flex flex-wrap justify-center gap-8 md:gap-14">
+              {mobile.map((g, i) => (
+                <FadeIn key={g.src} delay={i * 0.12}>
+                  <figure className="w-[min(70vw,300px)]">
+                    <div className="relative aspect-[390/844] overflow-hidden rounded-[28px] border-[6px] border-ink/90 shadow-2xl">
+                      <Image src={g.src} alt={g.caption || p.title} fill sizes="300px" className="object-cover object-top" />
+                    </div>
+                    {g.caption && <figcaption className="mt-4 text-center text-sm text-muted">{g.caption}</figcaption>}
+                  </figure>
+                </FadeIn>
+              ))}
+            </div>
+          )}
+        </section>
+      )}
+
+      {next && (
+        <Link
+          href={`/work/${next.slug}`}
+          data-cursor={t.work.cursor}
+          className="group mt-32 block border-t border-line py-16 md:mt-44 md:py-24"
+        >
+          <p className="mb-4 text-sm text-muted">{t.work.next}</p>
+          <p className="display text-[clamp(3rem,10vw,10rem)] transition-[color,transform] duration-700 ease-[var(--ease-out-expo)] group-hover:translate-x-4 group-hover:text-accent">
+            {next.title}
+          </p>
+        </Link>
+      )}
+    </article>
+  );
+}

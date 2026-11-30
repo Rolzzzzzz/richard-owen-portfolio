@@ -1,0 +1,98 @@
+// Database schema for the portfolio.
+// Hosted on Supabase Postgres (project: RICHARD-OWEN-PORTFOLIO-2026).
+//   DATABASE_URL → Supabase "Transaction pooler" string (port 6543) + ?pgbouncer=true
+//   DIRECT_URL   → Supabase "Session pooler" string (port 5432), used by `prisma db push`
+// Every table has Row Level Security ON with no public policies: only this
+// Next.js server (connecting as the postgres role) can read or write.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+/// A portfolio project. Text fields come in pairs: *En (English) and *Id (Bahasa Indonesia).
+model Project {
+  id         String   @id @default(cuid())
+  slug       String   @unique
+  title      String
+  categoryEn String
+  categoryId String
+  summaryEn  String
+  summaryId  String
+  contextEn  String
+  contextId  String
+  roleEn     String
+  roleId     String
+  impactEn   String
+  impactId   String
+  learnedEn  String
+  learnedId  String
+  /// Comma-separated list, e.g. "React, TypeScript, Firebase"
+  stack      String
+  liveUrl    String?
+  repoUrl    String?
+  /// Path or URL of the cover image, e.g. /images/projects/kerjain/cover.png
+  cover      String
+  /// JSON array: [{ "src": "...", "captionEn": "...", "captionId": "...", "kind": "desktop" | "mobile" }]
+  gallery    String   @default("[]")
+  year       String
+  order      Int      @default(0)
+  published  Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@map("projects")
+}
+
+/// Work experience or education entry shown on the timeline.
+model Experience {
+  id            String   @id @default(cuid())
+  /// "work" or "education"
+  kind          String
+  titleEn       String
+  titleId       String
+  org           String
+  location      String?
+  periodEn      String
+  periodId      String
+  /// One bullet point per line
+  detailsEn     String
+  detailsId     String
+  order         Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@map("experiences")
+}
+
+/// A group of skills, e.g. "Programming" → "Python, C, JavaScript".
+model SkillGroup {
+  id        String   @id @default(cuid())
+  nameEn    String
+  nameId    String
+  /// Comma-separated list
+  items     String
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("skill_groups")
+}
+
+/// A message sent through the contact form.
+model Message {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  company   String?
+  body      String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@map("messages")
+}
