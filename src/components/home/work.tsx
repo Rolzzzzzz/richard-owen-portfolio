@@ -81,13 +81,15 @@ function Card({
             </ul>
           </div>
 
-          <div className="relative m-3 aspect-[16/10] overflow-hidden rounded-[12px] border border-line md:col-span-7 md:m-4">
+          {/* Cover keeps its real proportions (width/height only reserve space until it loads) */}
+          <div className="relative m-3 overflow-hidden rounded-[12px] border border-line md:col-span-7 md:m-4">
             <Image
               src={p.cover}
               alt={`${p.title} screenshot`}
-              fill
+              width={2000}
+              height={1025}
               sizes="(min-width: 768px) 58vw, 100vw"
-              className="object-cover object-left-top transition-transform duration-[1.4s] ease-[var(--ease-out-expo)] group-hover:scale-[1.04]"
+              className="block h-auto w-full transition-transform duration-[1.4s] ease-[var(--ease-out-expo)] group-hover:scale-[1.03]"
             />
           </div>
         </Link>
