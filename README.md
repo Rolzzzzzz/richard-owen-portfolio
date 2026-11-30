@@ -41,7 +41,8 @@ It is a full-stack Next.js app. The public site is bilingual (English / Bahasa I
 - **Page transitions**: a brass panel sweeps away on every navigation.
 - **Theme switch**: the new theme spreads in a circle from the button (View Transitions API).
 - **Cursor**: a trailing dot that becomes a ring over links and a "View" disc over projects (mouse only).
-- **Magnetic buttons**, a parallax image reveal, a scroll-aware navigation bar and a film-grain texture.
+- **Magnetic buttons**, a wipe-in image reveal (images keep their real proportions and never crop), a scroll-aware navigation bar and a film-grain texture.
+- **Hero name over the portrait**: where the letters cross the photo, a dark copy of the name is clipped to the photo so it stays readable in both themes.
 - Everything respects `prefers-reduced-motion`.
 
 ---
