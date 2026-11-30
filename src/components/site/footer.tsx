@@ -15,7 +15,8 @@ export function Footer() {
 
   return (
     <footer ref={ref} className="relative overflow-hidden border-t border-line">
-      <div className="mx-auto flex max-w-[1600px] flex-col gap-6 px-5 pb-6 pt-12 text-sm text-muted md:flex-row md:items-center md:justify-between md:px-10">
+      {/* z-10: the rising wordmark below is transformed, so it would otherwise paint over these links */}
+      <div className="relative z-10 mx-auto flex max-w-[1600px] flex-col gap-6 px-5 pb-6 pt-12 text-sm text-muted md:flex-row md:items-center md:justify-between md:px-10">
         <p>
           © {new Date().getFullYear()} {t.footer.rights}
         </p>
@@ -37,7 +38,7 @@ export function Footer() {
       <motion.p
         aria-hidden
         style={{ y }}
-        className="display select-none whitespace-nowrap px-3 pb-[2vw] text-center text-[13.6vw] leading-[0.9] text-ink/90"
+        className="display pointer-events-none select-none whitespace-nowrap px-3 pb-[2vw] text-center text-[13.6vw] leading-[0.9] text-ink/90"
       >
         Richard Owen
       </motion.p>

@@ -141,7 +141,7 @@ export function ProjectDetail({ project: p, next }: { project: ProjectView; next
           className="group mt-32 block border-t border-line py-16 md:mt-44 md:py-24"
         >
           <p className="mb-4 text-sm text-muted">{t.work.next}</p>
-          <p className="display text-[clamp(3rem,10vw,10rem)] transition-[color,transform] duration-700 ease-[var(--ease-out-expo)] group-hover:translate-x-4 group-hover:text-accent">
+          <p className="display text-[clamp(3rem,10vw,10rem)] transition-[color,translate] duration-700 ease-[var(--ease-out-expo)] group-hover:translate-x-4 group-hover:text-accent">
             {next.title}
           </p>
         </Link>
