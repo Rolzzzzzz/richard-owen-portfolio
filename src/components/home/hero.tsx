@@ -55,10 +55,11 @@ export function Hero() {
 
   return (
     <section ref={ref} className="relative mx-auto min-h-[100svh] max-w-[1600px] overflow-hidden px-5 pb-10 pt-28 md:px-10 md:pt-32">
-      {/* Portrait: wipes up from the bottom, then drifts with scroll */}
+      {/* Portrait: wipes up from the bottom, then drifts with scroll.
+          Phones: in the flow above the name (no overlap). Desktop: floats top-right behind the name. */}
       <motion.div
         ref={portraitRef}
-        className="absolute right-5 top-28 w-[46vw] max-w-[440px] md:right-10 md:top-24 md:w-[30vw]"
+        className="relative ml-auto w-[62vw] max-w-[440px] md:absolute md:right-10 md:top-24 md:ml-0 md:w-[30vw]"
         style={{ y: imgY, clipPath: portraitClip }}
       >
         <motion.div style={{ scale: imgScale }} className="relative aspect-[3/4] w-full">
@@ -67,13 +68,13 @@ export function Hero() {
             alt="Portrait of Richard Owen Lesmana"
             fill
             priority
-            sizes="(min-width: 768px) 30vw, 46vw"
+            sizes="(min-width: 768px) 30vw, 62vw"
             className="object-cover grayscale contrast-[1.05]"
           />
         </motion.div>
       </motion.div>
 
-      <div className="relative flex min-h-[calc(100svh-10rem)] flex-col justify-end">
+      <div className="relative mt-8 flex flex-col justify-end md:mt-0 md:min-h-[calc(100svh-10rem)]">
         <motion.div style={{ y: nameY }}>
           <motion.p {...appear(0.2)} className="mb-4 font-display text-2xl italic text-muted md:text-3xl">
             {t.hero.greeting}
