@@ -10,10 +10,11 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <SmoothScroll />
       <Cursor />
       <Nav />
+      <div aria-hidden className="batik-bg" />
       <div aria-hidden className="margin-rules">
         <div />
       </div>
-      {/* Above the margin rules; cards and other filled surfaces cover them */}
+      {/* Above the batik and margin rules; cards and other filled surfaces cover them */}
       <div className="relative z-[1]">
         <main id="main">{children}</main>
         <Footer />

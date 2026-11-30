@@ -15,8 +15,7 @@ export function About() {
       <ScrollWords text={t.about.statement} className="max-w-[26ch] font-display text-[clamp(1.9rem,4.2vw,4rem)] leading-[1.08] tracking-[-0.02em]" />
 
       <div className="mt-20 grid gap-12 md:grid-cols-12">
-        {/* The photo stays in view while the text beside it scrolls, so the column never runs empty */}
-        <figure className="w-full max-w-[360px] self-start md:sticky md:top-28 md:col-span-4">
+        <figure className="w-full max-w-[360px] self-start md:col-span-4">
           <RevealImage className="w-full">
             <Image src={profile.avatar} alt="Richard Owen Lesmana" width={900} height={900} sizes="360px" className="block h-auto w-full" />
           </RevealImage>

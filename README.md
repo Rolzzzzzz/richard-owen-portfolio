@@ -42,6 +42,7 @@ It is a full-stack Next.js app. The public site is bilingual (English / Bahasa I
 - **Theme switch**: the new theme spreads in a circle from the button (View Transitions API).
 - **Cursor**: a trailing dot that becomes a ring over links and a "View" disc over projects (mouse only).
 - **Magnetic buttons**, a wipe-in image reveal (images keep their real proportions and never crop), a scroll-aware navigation bar and a film-grain texture.
+- **Batik kawung background**: the classic Javanese four-petal motif, drawn as an SVG tile in brass at low opacity behind the whole site (`.batik-bg` in `globals.css`; strength set by `--batik-opacity` per theme). Two faint margin rules frame the content column on desktop.
 - **Hero name over the portrait**: where the letters cross the photo, a dark copy of the name is clipped to the photo so it stays readable in both themes.
 - Everything respects `prefers-reduced-motion`.
 
