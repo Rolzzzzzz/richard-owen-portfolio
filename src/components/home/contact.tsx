@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useLang } from "@/components/providers";
 import { FadeIn, Magnetic, RevealLines } from "@/components/motion/primitives";
 import { profile } from "@/lib/profile";
+import { EmailLink } from "@/components/site/email-link";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -86,9 +87,7 @@ export function Contact() {
           <p className="mb-6 text-sm text-muted">{t.contact.direct}</p>
           <ul className="space-y-5 font-display text-[clamp(1.3rem,2vw,1.75rem)]">
             <li>
-              <a href={`mailto:${profile.email}`} className="link-draw break-all">
-                {profile.email}
-              </a>
+              <EmailLink className="link-draw break-all">{profile.email}</EmailLink>
             </li>
             <li>
               <a href={profile.phoneHref} className="link-draw">
