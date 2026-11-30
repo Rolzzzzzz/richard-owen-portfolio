@@ -119,12 +119,14 @@ function Word({ children, progress, range }: { children: string; progress: Motio
   );
 }
 
-/** Image wrapper that wipes open and drifts slower than the page (parallax). */
-export function ParallaxImage({ children, className, strength = 12 }: { children: React.ReactNode; className?: string; strength?: number }) {
+/**
+ * Image wrapper that wipes open once when it enters the viewport.
+ * The image keeps its own proportions and stays still while scrolling, so nothing is cropped.
+ */
+export function RevealImage({ children, className }: { children: React.ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-10% 0px" });
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], [`-${strength}%`, `${strength}%`]);
+  // Only the bottom edge is inset, so an image already partly above the screen still opens.
+  const inView = useInView(ref, { once: true, margin: "0px 0px -10% 0px" });
   return (
     <motion.div
       ref={ref}
@@ -133,7 +135,11 @@ export function ParallaxImage({ children, className, strength = 12 }: { children
       animate={inView ? { clipPath: "inset(0% 0 0 0)" } : undefined}
       transition={{ duration: 1.3, ease: [0.76, 0, 0.24, 1] }}
     >
-      <motion.div className="absolute inset-[-15%_0]" style={{ y }}>
+      <motion.div
+        initial={{ scale: 1.06 }}
+        animate={inView ? { scale: 1 } : undefined}
+        transition={{ duration: 1.6, ease: EASE }}
+      >
         {children}
       </motion.div>
     </motion.div>

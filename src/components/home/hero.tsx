@@ -1,8 +1,8 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import Image from "next/image";
-import { motion, useScroll, useTransform } from "motion/react";
+import { animate, motion, useAnimationFrame, useMotionValue, useScroll, useTransform } from "motion/react";
 import { useLang } from "@/components/providers";
 import { useIntroDone } from "@/components/motion/intro";
 import { EASE, Magnetic, SplitLetters } from "@/components/motion/primitives";
@@ -19,6 +19,34 @@ export function Hero() {
   const imgScale = useTransform(scrollYProgress, [0, 1], [1, 1.12]);
   const fade = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
 
+  // Portrait wipe: 1 = hidden, 0 = fully shown. Kept as a value so the name overlay can follow it.
+  const hidden = useMotionValue(1);
+  const portraitClip = useTransform(hidden, (v) => `inset(${v * 100}% 0 0 0)`);
+  useEffect(() => {
+    if (!play) return;
+    const controls = animate(hidden, 0, { duration: 1.5, ease: [0.76, 0, 0.24, 1], delay: 0.35 });
+    return () => controls.stop();
+  }, [play, hidden]);
+
+  // Where the name crosses the photo, a dark copy of the name is shown instead,
+  // so every letter stays readable on top of the light portrait (both themes).
+  const portraitRef = useRef<HTMLDivElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
+  const lastClip = useRef("");
+  useAnimationFrame(() => {
+    const photo = portraitRef.current;
+    const overlay = overlayRef.current;
+    if (!photo || !overlay || scrollYProgress.get() >= 1) return;
+    const p = photo.getBoundingClientRect();
+    const o = overlay.getBoundingClientRect();
+    const visibleTop = p.top + p.height * hidden.get();
+    const clip = `inset(${Math.round(visibleTop - o.top)}px ${Math.round(o.right - p.right)}px ${Math.round(o.bottom - p.bottom)}px ${Math.round(p.left - o.left)}px)`;
+    if (clip !== lastClip.current) {
+      overlay.style.clipPath = clip;
+      lastClip.current = clip;
+    }
+  });
+
   const appear = (delay: number) => ({
     initial: { opacity: 0, y: 20 },
     animate: play ? { opacity: 1, y: 0 } : undefined,
@@ -29,11 +57,9 @@ export function Hero() {
     <section ref={ref} className="relative mx-auto min-h-[100svh] max-w-[1600px] overflow-hidden px-5 pb-10 pt-28 md:px-10 md:pt-32">
       {/* Portrait: wipes up from the bottom, then drifts with scroll */}
       <motion.div
+        ref={portraitRef}
         className="absolute right-5 top-28 w-[46vw] max-w-[440px] md:right-10 md:top-24 md:w-[30vw]"
-        style={{ y: imgY }}
-        initial={{ clipPath: "inset(100% 0 0 0)" }}
-        animate={play ? { clipPath: "inset(0% 0 0 0)" } : undefined}
-        transition={{ duration: 1.5, ease: [0.76, 0, 0.24, 1], delay: 0.35 }}
+        style={{ y: imgY, clipPath: portraitClip }}
       >
         <motion.div style={{ scale: imgScale }} className="relative aspect-[3/4] w-full">
           <Image
@@ -47,8 +73,6 @@ export function Hero() {
         </motion.div>
       </motion.div>
 
-      {/* No z-index here on purpose: the name must share a stacking context with the
-          portrait so its difference blend (dark mode) inverts the letters over the photo. */}
       <div className="relative flex min-h-[calc(100svh-10rem)] flex-col justify-end">
         <motion.div style={{ y: nameY }}>
           <motion.p {...appear(0.2)} className="mb-4 font-display text-2xl italic text-muted md:text-3xl">
@@ -56,14 +80,20 @@ export function Hero() {
           </motion.p>
         </motion.div>
 
-        <motion.h1 style={{ y: nameY }} className="display text-[clamp(3.6rem,12.5vw,13rem)] dark:text-[#fbfff7] dark:mix-blend-difference">
-          <span className="block">
-            <SplitLetters text="Richard" play={play} delay={0.1} />
-          </span>
-          <span className="block pl-[6vw]">
-            <SplitLetters text="Owen Lesmana" play={play} delay={0.35} stagger={0.03} />
-          </span>
-        </motion.h1>
+        <motion.div style={{ y: nameY }} className="relative">
+          <h1 className="display text-[clamp(3.6rem,12.5vw,13rem)]">
+            <HeroName play={play} />
+          </h1>
+          {/* Dark copy, clipped to the photo (see useAnimationFrame above) */}
+          <div
+            ref={overlayRef}
+            aria-hidden
+            className="display pointer-events-none absolute inset-0 text-[clamp(3.6rem,12.5vw,13rem)] text-[#0f1b18]"
+            style={{ clipPath: "inset(100%)" }}
+          >
+            <HeroName play={play} />
+          </div>
+        </motion.div>
 
         <motion.div style={{ opacity: fade }} className="relative z-10 mt-10 grid gap-8 md:grid-cols-12 md:items-end">
           <motion.div {...appear(0.9)} className="md:col-span-5 md:col-start-1">
@@ -105,5 +135,18 @@ export function Hero() {
         </motion.div>
       </div>
     </section>
+  );
+}
+
+function HeroName({ play }: { play: boolean }) {
+  return (
+    <>
+      <span className="block">
+        <SplitLetters text="Richard" play={play} delay={0.1} />
+      </span>
+      <span className="block pl-[6vw]">
+        <SplitLetters text="Owen Lesmana" play={play} delay={0.35} stagger={0.03} />
+      </span>
+    </>
   );
 }

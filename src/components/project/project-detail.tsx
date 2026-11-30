@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { useLang } from "@/components/providers";
-import { EASE, FadeIn, Magnetic, ParallaxImage, RevealLines, SplitLetters } from "@/components/motion/primitives";
+import { EASE, FadeIn, Magnetic, RevealImage, RevealLines, SplitLetters } from "@/components/motion/primitives";
 import type { ProjectView } from "@/lib/content";
 
 export function ProjectDetail({ project: p, next }: { project: ProjectView; next: ProjectView | null }) {
@@ -54,9 +54,18 @@ export function ProjectDetail({ project: p, next }: { project: ProjectView; next
         </motion.div>
       </header>
 
-      <ParallaxImage className="mt-14 aspect-[16/9] w-full rounded-[18px] md:mt-20" strength={8}>
-        <Image src={p.cover} alt={`${p.title} cover`} fill priority sizes="100vw" className="object-cover object-left-top" />
-      </ParallaxImage>
+      {/* Images keep their real proportions (width/height only reserve space until the file loads). */}
+      <RevealImage className="mt-14 w-full rounded-[18px] border border-line md:mt-20">
+        <Image
+          src={p.cover}
+          alt={`${p.title} cover`}
+          width={2000}
+          height={1025}
+          priority
+          sizes="(min-width: 1600px) 1520px, 100vw"
+          className="block h-auto w-full"
+        />
+      </RevealImage>
 
       <FadeIn className="mx-auto mt-20 max-w-[60ch] md:mt-28">
         <p className="font-display text-[clamp(1.5rem,2.6vw,2.2rem)] leading-snug">{p.summary}</p>
@@ -93,9 +102,16 @@ export function ProjectDetail({ project: p, next }: { project: ProjectView; next
           <div className="space-y-20 md:space-y-28">
             {desktop.map((g, i) => (
               <figure key={g.src + i} className={i % 2 ? "md:ml-[16%]" : "md:mr-[16%]"}>
-                <ParallaxImage className="aspect-[16/10] w-full rounded-[14px] border border-line" strength={6}>
-                  <Image src={g.src} alt={g.caption || p.title} fill sizes="(min-width: 768px) 84vw, 100vw" className="object-cover object-top" />
-                </ParallaxImage>
+                <RevealImage className="w-full rounded-[14px] border border-line">
+                  <Image
+                    src={g.src}
+                    alt={g.caption || p.title}
+                    width={1440}
+                    height={900}
+                    sizes="(min-width: 768px) 84vw, 100vw"
+                    className="block h-auto w-full"
+                  />
+                </RevealImage>
                 {g.caption && <figcaption className="mt-4 max-w-[60ch] text-sm text-muted">{g.caption}</figcaption>}
               </figure>
             ))}

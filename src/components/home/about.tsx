@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useLang } from "@/components/providers";
-import { FadeIn, ParallaxImage, ScrollWords } from "@/components/motion/primitives";
+import { FadeIn, RevealImage, ScrollWords } from "@/components/motion/primitives";
 import { SectionHeading } from "./section-heading";
 import { profile } from "@/lib/profile";
 
@@ -15,9 +15,9 @@ export function About() {
       <ScrollWords text={t.about.statement} className="max-w-[26ch] font-display text-[clamp(1.9rem,4.2vw,4rem)] leading-[1.08] tracking-[-0.02em]" />
 
       <div className="mt-20 grid gap-12 md:grid-cols-12">
-        <ParallaxImage className="aspect-square w-full max-w-[360px] md:col-span-4">
-          <Image src={profile.avatar} alt="Richard Owen Lesmana" fill sizes="360px" className="object-cover" />
-        </ParallaxImage>
+        <RevealImage className="h-fit w-full max-w-[360px] md:col-span-4">
+          <Image src={profile.avatar} alt="Richard Owen Lesmana" width={900} height={900} sizes="360px" className="block h-auto w-full" />
+        </RevealImage>
 
         <div className="md:col-span-6 md:col-start-6">
           {t.about.body.map((p, i) => (
