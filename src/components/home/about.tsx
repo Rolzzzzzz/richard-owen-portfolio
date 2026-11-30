@@ -15,9 +15,16 @@ export function About() {
       <ScrollWords text={t.about.statement} className="max-w-[26ch] font-display text-[clamp(1.9rem,4.2vw,4rem)] leading-[1.08] tracking-[-0.02em]" />
 
       <div className="mt-20 grid gap-12 md:grid-cols-12">
-        <RevealImage className="h-fit w-full max-w-[360px] md:col-span-4">
-          <Image src={profile.avatar} alt="Richard Owen Lesmana" width={900} height={900} sizes="360px" className="block h-auto w-full" />
-        </RevealImage>
+        {/* The photo stays in view while the text beside it scrolls, so the column never runs empty */}
+        <figure className="w-full max-w-[360px] self-start md:sticky md:top-28 md:col-span-4">
+          <RevealImage className="w-full">
+            <Image src={profile.avatar} alt="Richard Owen Lesmana" width={900} height={900} sizes="360px" className="block h-auto w-full" />
+          </RevealImage>
+          <figcaption className="mt-4 border-t border-line pt-3">
+            <span className="block font-display text-lg italic">{profile.name}</span>
+            <span className="mt-0.5 block text-sm text-muted">{t.hero.based}</span>
+          </figcaption>
+        </figure>
 
         <div className="md:col-span-6 md:col-start-6">
           {t.about.body.map((p, i) => (

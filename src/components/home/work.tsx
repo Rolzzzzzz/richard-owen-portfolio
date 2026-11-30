@@ -21,7 +21,7 @@ export function Work({ projects }: { projects: ProjectView[] }) {
     <section id="work" className="mx-auto max-w-[1600px] scroll-mt-24 px-5 pt-28 md:px-10 md:pt-40">
       <SectionHeading aside={t.work.lead}>{t.work.title}</SectionHeading>
 
-      <div ref={ref} className="relative">
+      <div ref={ref} className="relative -mt-10 md:-mt-14">
         {projects.map((p, i) => {
           const start = i / projects.length;
           return <Card key={p.slug} p={p} i={i} progress={scrollYProgress} range={[start, 1]} target={1 - (projects.length - i) * 0.04} />;
@@ -49,7 +49,8 @@ function Card({
   const dim = useTransform(progress, range, [0, 0.35]);
 
   return (
-    <div className="sticky top-0 flex h-[100svh] items-center justify-center py-6 md:py-10">
+    // Cards sit just under the nav (not centred in the screen), so the first one follows the heading closely
+    <div className="sticky top-0 flex h-[100svh] items-start justify-center pb-6 pt-20 md:pb-10 md:pt-24">
       <motion.article
         style={{ scale, top: `calc(${i * 22}px)` }}
         className="relative w-full origin-top overflow-hidden rounded-[18px] border border-line bg-surface"

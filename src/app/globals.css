@@ -73,6 +73,53 @@
   img {
     user-select: none;
   }
+  /* Ragged-right text, but with even line lengths and no single word left alone on the last line */
+  p,
+  li,
+  dd,
+  figcaption {
+    text-wrap: pretty;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+/* Page margin rules: two hairlines framing the content column, like the ruled
+   margins of a ledger. They give the generous whitespace an edge to sit against. */
+.margin-rules {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.margin-rules > div {
+  position: relative;
+  height: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+.margin-rules > div::before,
+.margin-rules > div::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--line) 12%, var(--line) 88%, transparent);
+}
+.margin-rules > div::before {
+  left: 20px;
+}
+.margin-rules > div::after {
+  right: 20px;
+}
+@media (max-width: 767px) {
+  .margin-rules {
+    display: none;
+  }
 }
 
 /* Intro curtain is skipped for returning visitors (set by an inline script in <head>) */
