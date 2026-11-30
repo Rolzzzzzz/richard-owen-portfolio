@@ -26,6 +26,11 @@ export async function saveImage(file: File): Promise<string> {
     return supabase.storage.from(BUCKET).getPublicUrl(`projects/${name}`).data.publicUrl;
   }
 
+  if (process.env.VERCEL) {
+    // Vercel's file system is read-only, so local uploads cannot work there.
+    throw new Error("Image upload needs SUPABASE_SECRET_KEY in Vercel's environment variables. Or paste an image URL instead.");
+  }
+
   const dir = path.join(process.cwd(), "public", "uploads");
   await mkdir(dir, { recursive: true });
   await writeFile(path.join(dir, name), bytes);

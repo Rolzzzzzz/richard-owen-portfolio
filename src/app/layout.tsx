@@ -17,7 +17,12 @@ const hanken = Hanken_Grotesk({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+// Public URL used for social-share previews. On Vercel the production domain is
+// picked up automatically unless NEXT_PUBLIC_SITE_URL is set to a real domain.
+const envUrl = process.env.NEXT_PUBLIC_SITE_URL;
+const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const siteUrl =
+  envUrl && !envUrl.includes("localhost") ? envUrl : vercelUrl ? `https://${vercelUrl}` : envUrl ?? "http://localhost:3000";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
