@@ -190,6 +190,15 @@ Personal details that rarely change (e-mail, phone, GitHub, CV file) live in `sr
 
 The Supabase free plan pauses a project after a period of inactivity. If the site shows a database error, open the Supabase dashboard and restore the project.
 
+### Optional extras on Vercel
+
+| Feature | Variables | Notes |
+|---|---|---|
+| E-mail for every contact message | `RESEND_API_KEY`, `CONTACT_TO_EMAIL` (`CONTACT_FROM_EMAIL` optional) | Create a key at resend.com. Without a verified domain Resend only delivers to the address you signed up with, so use that address as `CONTACT_TO_EMAIL`. The e-mail is styled like the site; replying answers the sender. |
+| Image upload in the admin | `SUPABASE_URL`, `SUPABASE_SECRET_KEY` | Secret key from Supabase → Project Settings → API Keys → Secret keys. Files go to the public `portfolio-media` bucket. Large images are resized in the browser first (WebP, 2400px), which keeps them under Vercel's 4.5 MB request limit. |
+
+After adding or changing variables, redeploy (Deployments → ⋯ → Redeploy) so the app picks them up.
+
 ---
 
 ## Updating the CV
