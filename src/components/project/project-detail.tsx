@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { useLang } from "@/components/providers";
 import { EASE, FadeIn, Magnetic, RevealImage, RevealLines, SplitLetters } from "@/components/motion/primitives";
 import type { ProjectView } from "@/lib/content";
@@ -14,8 +15,9 @@ export function ProjectDetail({ project: p, next }: { project: ProjectView; next
 
   return (
     <article className="mx-auto max-w-[1600px] px-5 pt-32 md:px-10 md:pt-40">
-      <Link href="/#work" className="link-draw text-sm text-muted">
-        ← {t.work.back}
+      <Link href="/#work" className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-ink">
+        <ArrowLeft aria-hidden className="size-4" strokeWidth={1.5} />
+        <span className="link-draw">{t.work.back}</span>
       </Link>
 
       <header className="mt-10 grid gap-10 md:grid-cols-12 md:items-end">
@@ -26,7 +28,7 @@ export function ProjectDetail({ project: p, next }: { project: ProjectView; next
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: EASE, delay: 0.3 }}
           >
-            {p.category}, {p.year}
+            {p.category}, <span className="tabular-nums">{p.year}</span>
           </motion.p>
           <h1 className="display text-[clamp(3.4rem,10vw,10rem)]">
             <SplitLetters text={p.title} delay={0.35} stagger={0.03} />
@@ -45,9 +47,10 @@ export function ProjectDetail({ project: p, next }: { project: ProjectView; next
                 href={p.liveUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex h-12 items-center rounded-full bg-ink px-6 text-[15px] font-medium text-bg transition-colors hover:bg-accent hover:text-accent-ink"
+                className="inline-flex h-12 items-center gap-2 rounded-full bg-ink px-6 text-[15px] font-medium text-bg transition-colors hover:bg-accent hover:text-accent-ink"
               >
-                {t.work.live} ↗
+                {t.work.live}
+                <ArrowUpRight aria-hidden className="size-4" strokeWidth={1.5} />
               </a>
             </Magnetic>
           )}
@@ -55,7 +58,7 @@ export function ProjectDetail({ project: p, next }: { project: ProjectView; next
       </header>
 
       {/* Images keep their real proportions (width/height only reserve space until the file loads). */}
-      <RevealImage className="mt-14 w-full rounded-[18px] border border-line md:mt-20">
+      <RevealImage className="mt-14 w-full rounded-2xl border border-line md:mt-20">
         <Image
           src={p.cover}
           alt={`${p.title} cover`}
@@ -84,10 +87,10 @@ export function ProjectDetail({ project: p, next }: { project: ProjectView; next
         ))}
       </section>
 
-      <FadeIn className="mt-16 flex flex-wrap items-center gap-3">
-        <span className="mr-2 text-sm text-muted">{t.work.stack}</span>
+      <FadeIn className="mt-16 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+        <span className="mr-4 text-sm text-muted">{t.work.stack}</span>
         {p.stack.map((s) => (
-          <span key={s} className="rounded-full border border-line px-3 py-1 text-[13px]">
+          <span key={s} className="text-[15px]">
             {s}
           </span>
         ))}
@@ -102,7 +105,7 @@ export function ProjectDetail({ project: p, next }: { project: ProjectView; next
           <div className="space-y-20 md:space-y-28">
             {desktop.map((g, i) => (
               <figure key={g.src + i} className={i % 2 ? "md:ml-[16%]" : "md:mr-[16%]"}>
-                <RevealImage className="w-full rounded-[14px] border border-line">
+                <RevealImage className="w-full rounded-2xl border border-line">
                   <Image
                     src={g.src}
                     alt={g.caption || p.title}
@@ -122,7 +125,7 @@ export function ProjectDetail({ project: p, next }: { project: ProjectView; next
               {mobile.map((g, i) => (
                 <FadeIn key={g.src} delay={i * 0.12}>
                   <figure className="w-[min(70vw,300px)]">
-                    <div className="relative aspect-[390/844] overflow-hidden rounded-[28px] border-[6px] border-ink/90 shadow-2xl">
+                    <div className="relative aspect-[390/844] overflow-hidden rounded-[28px] border-[6px] border-ink/90 shadow-[0_16px_40px_-16px_rgba(0,0,0,0.35)]">
                       <Image src={g.src} alt={g.caption || p.title} fill sizes="300px" className="object-cover object-top" />
                     </div>
                     {g.caption && <figcaption className="mt-4 text-center text-sm text-muted">{g.caption}</figcaption>}

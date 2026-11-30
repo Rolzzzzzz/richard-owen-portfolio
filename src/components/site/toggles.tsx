@@ -30,7 +30,7 @@ export function ThemeToggle() {
     vt.ready.then(() => {
       document.documentElement.animate(
         { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
-        { duration: 750, easing: "cubic-bezier(0.76, 0, 0.24, 1)", pseudoElement: "::view-transition-new(root)" },
+        { duration: 750, easing: "cubic-bezier(0.76, 0, 0.24, 1)" /* EASE_WIPE */, pseudoElement: "::view-transition-new(root)" },
       );
     });
   }

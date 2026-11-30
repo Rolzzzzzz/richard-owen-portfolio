@@ -5,7 +5,7 @@ import Image from "next/image";
 import { animate, motion, useAnimationFrame, useMotionValue, useScroll, useTransform } from "motion/react";
 import { useLang } from "@/components/providers";
 import { useIntroDone } from "@/components/motion/intro";
-import { EASE, Magnetic, SplitLetters } from "@/components/motion/primitives";
+import { EASE, EASE_WIPE, Magnetic, SplitLetters } from "@/components/motion/primitives";
 import { scrollToTarget } from "@/components/motion/smooth-scroll";
 import { profile } from "@/lib/profile";
 
@@ -24,7 +24,7 @@ export function Hero() {
   const portraitClip = useTransform(hidden, (v) => `inset(${v * 100}% 0 0 0)`);
   useEffect(() => {
     if (!play) return;
-    const controls = animate(hidden, 0, { duration: 1.5, ease: [0.76, 0, 0.24, 1], delay: 0.35 });
+    const controls = animate(hidden, 0, { duration: 1.5, ease: EASE_WIPE, delay: 0.35 });
     return () => controls.stop();
   }, [play, hidden]);
 
@@ -116,7 +116,7 @@ export function Hero() {
               <button
                 type="button"
                 onClick={() => scrollToTarget("#contact")}
-                className="inline-flex h-12 items-center rounded-full border border-line px-6 text-[15px] transition-colors hover:border-accent"
+                className="inline-flex h-12 items-center rounded-full border border-ink/20 px-6 text-[15px] transition-colors hover:border-accent"
               >
                 {t.nav.contact}
               </button>
@@ -125,11 +125,9 @@ export function Hero() {
 
           <motion.div {...appear(1.2)} className="text-sm text-muted md:col-span-3 md:text-right">
             <p>{t.hero.based}</p>
-            <p className="mt-1 inline-flex items-center gap-2 text-ink">
-              <span className="relative flex size-2">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60" />
-                <span className="relative inline-flex size-2 rounded-full bg-accent" />
-              </span>
+            {/* The dot sits in the text flow, so it stays beside the first word when the line wraps */}
+            <p className="mt-1 text-ink">
+              <span aria-hidden className="mr-2 inline-block size-2 rounded-full bg-accent align-middle" />
               {t.hero.available}
             </p>
           </motion.div>

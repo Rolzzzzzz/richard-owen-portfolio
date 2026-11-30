@@ -39,7 +39,7 @@ export function Journey({ entries }: { entries: Entry[] }) {
               <h3 className="font-display text-[clamp(1.8rem,3.4vw,3rem)] leading-tight">{e.title}</h3>
               <p className="mt-2 text-muted">
                 {e.org}
-                {e.location ? `, ${e.location}` : ""} <span className="mx-2 text-line">/</span> {e.period}
+                {e.location ? `, ${e.location}` : ""} <span className="mx-2 text-line">/</span> <span className="tabular-nums">{e.period}</span>
               </p>
               <ul className="mt-5 max-w-[62ch] space-y-2">
                 {e.details.map((d, i) => (

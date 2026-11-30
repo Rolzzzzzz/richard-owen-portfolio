@@ -8,7 +8,7 @@ import { useLang } from "@/components/providers";
 import { scrollToTarget } from "@/components/motion/smooth-scroll";
 import { LangToggle, ThemeToggle } from "./toggles";
 import { profile } from "@/lib/profile";
-import { EASE } from "@/components/motion/primitives";
+import { EASE, EASE_WIPE } from "@/components/motion/primitives";
 
 const SECTIONS = ["work", "about", "journey", "contact"] as const;
 
@@ -94,7 +94,7 @@ export function Nav() {
             initial={{ clipPath: "inset(0 0 100% 0)" }}
             animate={{ clipPath: "inset(0 0 0% 0)" }}
             exit={{ clipPath: "inset(0 0 100% 0)" }}
-            transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
+            transition={{ duration: 0.7, ease: EASE_WIPE }}
           >
             <nav aria-label="Mobile" className="flex flex-col gap-2">
               {SECTIONS.map((id, i) => (

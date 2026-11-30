@@ -53,7 +53,7 @@ function Card({
     <div className="sticky top-0 flex h-[100svh] items-start justify-center pb-6 pt-20 md:pb-10 md:pt-24">
       <motion.article
         style={{ scale, top: `calc(${i * 22}px)` }}
-        className="relative w-full origin-top overflow-hidden rounded-[18px] border border-line bg-surface"
+        className="relative w-full origin-top overflow-hidden rounded-2xl border border-line bg-surface"
       >
         <Link
           href={`/work/${p.slug}`}
@@ -64,7 +64,7 @@ function Card({
           <div className="flex flex-col justify-between gap-8 self-stretch p-6 md:col-span-5 md:p-10">
             <div className="flex justify-between text-sm text-muted">
               <span>{p.category}</span>
-              <span>{p.year}</span>
+              <span className="tabular-nums">{p.year}</span>
             </div>
             <div>
               <h3 className="display text-[clamp(2.8rem,6vw,6rem)] transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:translate-x-2">
@@ -72,17 +72,16 @@ function Card({
               </h3>
               <p className="mt-5 line-clamp-4 max-w-[48ch] text-muted">{p.summary}</p>
             </div>
-            <ul className="flex flex-wrap gap-2">
+            <ul className="flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-muted">
               {p.stack.map((s) => (
-                <li key={s} className="rounded-full border border-line px-3 py-1 text-[13px] text-muted">
-                  {s}
-                </li>
+                <li key={s}>{s}</li>
               ))}
             </ul>
           </div>
 
-          {/* Cover keeps its real proportions (width/height only reserve space until it loads) */}
-          <div className="relative m-3 overflow-hidden rounded-[12px] border border-line md:col-span-7 md:m-4">
+          {/* Cover keeps its real proportions (width/height only reserve space until it loads).
+              Nested radius: card 16 minus the 12-16px inset, floored at 4. */}
+          <div className="relative m-3 overflow-hidden rounded-sm border border-line md:col-span-7 md:m-4">
             <Image
               src={p.cover}
               alt={`${p.title} screenshot`}

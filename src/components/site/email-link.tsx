@@ -3,8 +3,10 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import clsx from "clsx";
+import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { useLang } from "@/components/providers";
 import { profile } from "@/lib/profile";
+import { EASE } from "@/components/motion/primitives";
 
 /**
  * E-mail link that works everywhere.
@@ -95,7 +97,7 @@ export function EmailLink({
             initial={{ opacity: 0, y: direction === "up" ? 6 : -6, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: direction === "up" ? 4 : -4, scale: 0.98 }}
-            transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.18, ease: EASE }}
             className={clsx(
               "absolute z-30 w-60 overflow-hidden rounded-xl border border-line bg-surface p-1.5 font-sans text-[15px] leading-normal shadow-[0_18px_40px_-18px_rgba(0,0,0,0.45)]",
               direction === "up" ? "bottom-full mb-3" : "top-full mt-3",
@@ -112,22 +114,24 @@ export function EmailLink({
                 target={l.external ? "_blank" : undefined}
                 rel={l.external ? "noreferrer" : undefined}
                 onClick={() => setOpen(false)}
-                className="flex items-center justify-between rounded-lg px-3 py-2 text-ink transition-colors hover:bg-bg hover:text-accent focus-visible:bg-bg"
+                className="flex items-center justify-between rounded-md px-3 py-2 text-ink transition-colors hover:bg-bg hover:text-accent focus-visible:bg-bg"
               >
                 {l.label}
-                {l.external && <span aria-hidden className="text-muted">↗</span>}
+                {l.external && <ArrowUpRight aria-hidden className="size-4 text-muted" strokeWidth={1.5} />}
               </a>
             ))}
             <button
               type="button"
               role="menuitem"
               onClick={copy}
-              className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-ink transition-colors hover:bg-bg hover:text-accent focus-visible:bg-bg"
+              className="flex w-full items-center justify-between rounded-md px-3 py-2 text-left text-ink transition-colors hover:bg-bg hover:text-accent focus-visible:bg-bg"
             >
               {copied ? t.mail.copied : t.mail.copy}
-              <span aria-hidden className={copied ? "text-accent" : "text-muted"}>
-                {copied ? "✓" : "⧉"}
-              </span>
+              {copied ? (
+                <Check aria-hidden className="size-4 text-accent" strokeWidth={1.5} />
+              ) : (
+                <Copy aria-hidden className="size-4 text-muted" strokeWidth={1.5} />
+              )}
             </button>
             <span className="sr-only" aria-live="polite">
               {copied ? (lang === "id" ? "Alamat e-mail tersalin" : "E-mail address copied") : ""}

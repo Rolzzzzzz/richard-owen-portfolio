@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 import { animate, motion, AnimatePresence, useMotionValue, useTransform } from "motion/react";
+import { EASE, EASE_WIPE } from "./primitives";
 
 /**
  * The page-load sequence. On the first visit of a browser session a short
@@ -41,7 +42,7 @@ function Curtain({ playing, onDone }: { playing: boolean; onDone: () => void }) 
     if (!playing) return;
     const controls = animate(count, 100, {
       duration: 1.6,
-      ease: [0.65, 0, 0.35, 1],
+      ease: EASE_WIPE,
       onComplete: () => setTimeout(onDone, 250),
     });
     return () => controls.stop();
@@ -53,7 +54,7 @@ function Curtain({ playing, onDone }: { playing: boolean; onDone: () => void }) 
       className="fixed inset-0 z-[80] flex flex-col justify-between bg-bg p-6 md:p-10"
       initial={{ clipPath: "inset(0 0 0% 0)" }}
       exit={{ clipPath: "inset(0 0 100% 0)" }}
-      transition={{ duration: 1, ease: [0.76, 0, 0.24, 1] }}
+      transition={{ duration: 1, ease: EASE_WIPE }}
     >
       <div className="flex justify-between text-sm text-muted">
         <span>Richard Owen Lesmana</span>
@@ -64,7 +65,7 @@ function Curtain({ playing, onDone }: { playing: boolean; onDone: () => void }) 
           className="display text-[clamp(4rem,18vw,16rem)] text-ink tabular-nums"
           initial={{ y: "100%" }}
           animate={{ y: playing ? "0%" : "100%" }}
-          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.9, ease: EASE }}
         >
           <motion.span>{rounded}</motion.span>
         </motion.p>

@@ -4,7 +4,9 @@ import { useRef } from "react";
 import { motion, useInView, useMotionValue, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
 import clsx from "clsx";
 
+/** The two curves used across the site (mirrored as --ease-out-expo and --ease-wipe in globals.css). */
 export const EASE = [0.16, 1, 0.3, 1] as const;
+export const EASE_WIPE = [0.76, 0, 0.24, 1] as const;
 
 /** Splits text into letters that rise out of a mask. */
 export function SplitLetters({
@@ -133,7 +135,7 @@ export function RevealImage({ children, className }: { children: React.ReactNode
       className={clsx("relative overflow-hidden", className)}
       initial={{ clipPath: "inset(100% 0 0 0)" }}
       animate={inView ? { clipPath: "inset(0% 0 0 0)" } : undefined}
-      transition={{ duration: 1.3, ease: [0.76, 0, 0.24, 1] }}
+      transition={{ duration: 1.3, ease: EASE_WIPE }}
     >
       <motion.div
         initial={{ scale: 1.06 }}

@@ -135,7 +135,8 @@ function Field({
       ) : (
         <input suppressHydrationWarning name={name} placeholder={label} className={base} aria-invalid={!!error} {...rest} />
       )}
-      <span className="pointer-events-none absolute left-0 top-0 text-sm text-muted transition-all duration-300 peer-placeholder-shown:top-6 peer-placeholder-shown:text-lg peer-focus:top-0 peer-focus:text-sm peer-focus:text-accent">
+      {/* Floating label moves with translate/scale (not top/font-size), so it runs on the compositor. 1.2857 = 18px / 14px */}
+      <span className="pointer-events-none absolute left-0 top-0 origin-top-left text-sm text-muted transition-[translate,scale,color] duration-300 ease-[var(--ease-out-expo)] peer-placeholder-shown:translate-y-6 peer-placeholder-shown:scale-[1.2857] peer-focus:translate-y-0 peer-focus:scale-100 peer-focus:text-accent">
         {label}
       </span>
       {error && <span className="mt-2 block text-sm text-danger">{error}</span>}
